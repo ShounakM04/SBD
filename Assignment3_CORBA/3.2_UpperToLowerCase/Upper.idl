@@ -1,0 +1,5 @@
+module UpperApp{
+    interface Upper{
+        string toUpper(in string str);
+    };
+};

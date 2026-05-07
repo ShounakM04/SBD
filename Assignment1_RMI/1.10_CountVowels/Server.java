@@ -1,0 +1,17 @@
+import java.rmi.Naming;
+import java.rmi.registry.LocateRegistry;
+
+public class Server {
+    public static void main(String[] args) {
+        try {
+            LocateRegistry.createRegistry(1099);
+
+            CompareImpl obj = new CompareImpl();
+            Naming.rebind("rmi://localhost/CompareService", obj);
+
+            System.out.println("Echo Server Ready...");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
